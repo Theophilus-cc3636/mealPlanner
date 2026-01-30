@@ -1,0 +1,27 @@
+{% extends "template.html" %}
+
+{% block body %}
+    <script>
+        function toggleSimple(day){
+            const dinnerCheckBox = document.getElementById(day + "_dinner");
+            const simpleDiv  = document.getElementById(day + "_simple");
+            if (dinnerCheckBox.checked){
+                simpleDiv.style.display = "block";
+            }
+        }
+
+    </script>
+    <form action = "/generate" method = "post">
+        {% for day in DAYS %}
+            <h1>{{day}}</h1>
+            <input name  = "{{day}}_lunch" type = "checkbox" value = "Lunch"> Lunch
+            <input name = "{{day}}_dinner" type = "checkbox" value = "Dinner" id = "{{day}}_dinner" onchange = "toggleSimple('{{day}}')"> Dinner
+            <div id="{{ day }}_simple" style="display:none; margin-left:68px;">
+                <input name  = "{{day}}_simple" type = "checkbox" value = "Simple">Does the dinner need to be quick
+            </div>
+        {% endfor %}
+        <div></div>
+        <button type = "submit">Submit</button>
+    </form>
+
+{% endblock body %}
