@@ -23,7 +23,7 @@ def get_meals_from_db():
 @app.route("/", methods = ["Post", "Get"])
 def mainMenu():
     meals = get_meals_from_db()
-    return render_template("mainMenu.html", options = mainMenuOptions, DB = mealss)
+    return render_template("mainMenu.html", options = mainMenuOptions, DB = meals)
 @app.route("/menu", methods = ["Post"])
 def handle_menu():
     choice  = request.form.get("option")
