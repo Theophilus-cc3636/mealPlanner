@@ -1,0 +1,17 @@
+{% extends "template.html" %}
+{% block body %}
+    <h1>{{title}}</h1>
+    <form method  = "post">
+        <div class = "get_info">
+            {% if message is not none %}
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <strong>{{message}}</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+            <p>Enter name</p>
+            <input type = "text" autofocus autocomplete = "off" placeholder  = "name" name = "name">
+            <button type = "submit"> Enter
+        </div>
+    </form>
+{%endblock body %}

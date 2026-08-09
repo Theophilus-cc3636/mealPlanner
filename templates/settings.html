@@ -1,0 +1,11 @@
+{% extends "template.html" %}
+{% block body %}
+    <form method  = "post" action = "/settings">
+        <div class = "get_info">
+            Enter how regularly you want meals to repeat (e.g. 3 weeks before potentially appearing again)<input name = "cycle_length" palceholder  = {{cycle_length}} type =  number MIN  = 0 value  = {{cycle_length}}>
+            <p></p>
+            Enter maximum number of expensive meals you want in your meal plan <input name = "budget_limit" type =  number MIN  = 0 value = {{budget_limit}} placeholder  = {{budget_limit}} >
+            <button type = "submit" >Confirm</button>
+        </div>
+    </form>
+{% endblock body %}

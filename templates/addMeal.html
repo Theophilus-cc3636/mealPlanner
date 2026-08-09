@@ -1,0 +1,51 @@
+{% extends "template.html" %}
+{% block body %}
+    <script>
+        async function getAttributes(type){
+            const response  =  await fetch("/getMealAttributesFromDB", {
+                    method: "Post",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({type})});
+            const data = await response.json();
+            console.log(data.attributes)
+            const div  = document.getElementById("configure_attri");
+            div.innerHTML = "";
+            data.attributes.forEach(attri =>{
+                let html = "";
+                html += `${attri["question"]}`;
+                if (attri["type"] === "binary"){
+                    html += `<select name = "${attri["name"]}">
+                                <option selected value = "1"> yes </option>
+                                <option value = "0"> no </option>
+                            </select>
+                            <br>`;
+                }
+                else{
+                    console.log("quantity")
+                    html += `   <input name  = "${attri.name}"
+                                    type  = "number">
+                                <br>`;
+                }
+                div.innerHTML += html;
+            })
+        }
+
+    </script>
+    <h1>ADD MEAL</h1>
+    <form action = "/addMeal" method = "post">
+        <p>Enter name of meal</P>
+        <input name = "name" autofocus autocomplete = "off" type = "text" placeholder = "Name">
+        <p>Enter type of meal</p>
+        <select name = "mealType" onchange = "getAttributes(this.value)">
+            <option default >default</option>
+            {% for type in types %}
+                <option value = "{{type}}">{{type}}</option>
+            {% endfor %}
+        </select>
+        <br>
+        Configure Attribute
+        <div id = configure_attri></div>
+        <br>
+        <button type = "submit">Confirm</button>
+    </form>
+{% endblock body %}

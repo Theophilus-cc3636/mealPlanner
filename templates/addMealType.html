@@ -1,0 +1,19 @@
+{% extends "template.html" %}
+{% block body %}
+<form action = "/addMealType" method = "Post">
+    Enter name of meal type
+    <br>
+    <input name  = "name" autofocus autocomplete  = "off" type = "text" placeholder  = "Name">
+    <h1> Configuring Attributes</h1>
+    <br>
+        {% for attri in attributes %}
+            {{attri["question"]}}
+            <input
+                type  = "checkbox"
+                name = "attributes"
+                value = "{{attri['name']}}">
+        {% endfor %}
+        <br>
+    <button type = "submit">Add</button>
+</form>
+{% endblock body %}

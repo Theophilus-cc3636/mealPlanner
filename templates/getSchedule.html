@@ -1,0 +1,101 @@
+{% extends "template.html" %}
+{% block body %}
+ <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        document.querySelector("form").addEventListener("submit", function () {
+            console.log("submitting");
+            document.querySelectorAll("input[type=number]").forEach(input => {
+                input.disabled = (input.value == 0);
+            });
+            document.querySelectorAll("input[type=checkbox]").forEach(checkbox => {
+                checkbox.disabled = !checkbox.checked;
+            });
+        });
+    })
+        function designMealPlan(day, time, mealType, filters){
+            const mealCheckBox = document.getElementById(day + "_" + time);
+            if (mealCheckBox.checked){
+                const timeDiv = document.getElementById(day + "_"  + time + "_" + "filter_div");
+                mealType.forEach(type =>{
+                    timeDiv.innerHTML = "";
+                    const mealCheckBoxPlanDiv = document.getElementById(day + "_" + time + "_" + type  + "_div");
+                    mealCheckBoxPlanDiv.innerHTML += `${type}<input name = "${day}_${time}_${type}_num_meal"
+                                                                    min = "0"
+                                                                    type = number
+                                                                    placeholder = "0"
+                                                                    value = 0><br>
+                                                        `
+                    filters.forEach(filter =>{
+                        if (filter["scope"] === "individual"){
+                            if (filter["type"] === "binary"){
+                                mealCheckBoxPlanDiv.innerHTML +=`   <input  name = "${day}_${time}_${type}_${filter.name}"
+                                                                            type  = "checkbox">
+                                                                    ${filter["question"]}
+                                                                     <br>
+                                                                     How many meals does this filter apply to
+                                                                    <input  name = "${day}_${time}_${type}_${filter.name}_filter"
+                                                                            min  = "0"
+                                                                            type = number
+                                                                            placeholder = "0"
+                                                                            value = 0>
+                                                                    <br>`
+                            }
+                            else if (filter["type"] === "quantity"){
+                                timeDiv.innerHTML += `  ${filter["question"]}
+                                                                    <input  name  = "${day}_${time}_${type}_${filter.name}_filter"
+                                                                            type  = "number"
+                                                                            min  = "0"
+                                                                            placeholder = "0"
+                                                                            value = "0">
+                                                                    <br>`
+                            }
+
+                    }
+                })
+            })
+        }
+            else{
+                mealType.forEach(type =>{
+                    const mealCheckBoxPlanDiv = document.getElementById(day + "_" + time + "_" + type  + "_div");
+                    mealCheckBoxPlanDiv.innerHTML = "";
+                })
+            }
+        }
+
+    </script>
+    {% if alert_mssg != "" %}
+        <div class="alert alert-primary d-flex align-items-center" role="alert">
+        {{alert_mssg}}
+        </div>
+    {% endif %}
+    <form action = "{{url_for('getSchedule')}}" method = "post">
+        {% block plan_name %}
+        {% endblock plan_name %}
+        {% for day in DAYS %}
+            <h1>{{day}}</h1>
+            {% for time in TIME %}
+                <input  name = "{{day}}_{{time}}"
+                        type = "checkbox" value = {{time}}
+                        id = "{{day}}_{{time}}"
+                        onchange = 'designMealPlan("{{day}}", "{{time}}", {{mealType | tojson}}, {{filters | tojson}})'>
+                {{time}}
+                {% for meal in mealType %}
+                    <div id="{{ day }}_{{time}}_{{meal}}_div"></div>
+                {% endfor %}
+                <div id  = "{{day}}_{{time}}_filter_div"></div>
+            {% endfor %}
+        {% endfor %}
+        <br>
+        <h1>Configuring Filters for Meal Plan</h1>
+        {% for filter in filter %}
+            {% if filter["scope"] == "plan" %}
+                <p>{{filter["question"]}}</p>
+                <input  name = "filter_{{filter['name']}}"
+                        type  = "number"
+                        placeholder  = "0"
+                        value  = "0">
+            {% endif %}
+        {% endfor %}
+        <button type = "submit">Submit</button>
+    </form>
+{%endblock body %}

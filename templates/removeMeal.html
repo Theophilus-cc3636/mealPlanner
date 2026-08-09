@@ -1,0 +1,30 @@
+{% extends "template.html" %}
+
+{% block body %}
+    <h1>Remove Meal</h1>
+    <form action = "/removeMeal", method = "post">
+        <select name  = "meal">
+            {% for meal in DB %}
+                <option value  = "{{meal['name']}}">{{meal["name"]}}</option>
+            {% endfor %}
+        </select>
+        <p>Select type of meal</p>
+            <select name = "type">
+                {% for type in types %}
+                    <option value  = {{type}}>{{type}}</option>
+                {% endfor %}
+            </select>
+        <p>Is the meal expensive</p>
+        <select name  = "isExpensive">
+            <option value = "1">Yes</option>
+            <option value = "0">No</option>
+        </select>
+        <p>Is the meal simple</p>
+        <select name  = "isSimple">
+            <option value = "1">Yes</option>
+            <option value = "0">No</option>
+        </select>
+        <p></p>
+        <button type = "submit">Confirm</button>
+    </form>
+{% endblock body %}

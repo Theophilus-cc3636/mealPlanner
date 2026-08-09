@@ -1,0 +1,38 @@
+{% extends "template.html" %}
+{% block body %}
+    <script>
+        selectMeal = function(type){
+            attributeDiv  = document.getElementById("gettingAttributes");
+            attributeDiv.style.display = "block";
+        }
+    </script>
+    <h1>EDIT MEAL</h1>
+    <form action = "/editMeal" method = "Post">
+        <p>Select meal you want to edit</p>
+        <select name = "meal" onclick = "selectMeal(value)">
+            {%for meal in DB %}
+                <option value = "{{meal['name']}}">{{meal['name']}}</option>
+            {% endfor %}
+        </select>
+        <div id  = "gettingAttributes" style = "display: none">
+            <p>Select type of meal</p>
+            <select name = "type">
+                {% for type in types %}
+                    <option value  = {{type}}>{{type}}</option>
+                {% endfor %}
+            </select>
+            <p>Is the meal expensive</p>
+            <select name  = "isExpensive">
+                <option value = "1">Yes</option>
+                <option value = "0">No</option>
+            </select>
+            <p>Is the meal simple</p>
+            <select name  = "isSimple">
+                <option value = "1">Yes</option>
+                <option value = "0">No</option>
+            </select>
+            <p></p>
+            <button type = "submit">Confirm</button>
+        </div>
+    </form>
+{% endblock body %}

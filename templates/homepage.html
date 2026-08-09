@@ -1,0 +1,35 @@
+{% extends "template.html" %}
+{% block body %}
+    {% if mssg is not none%}
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <strong>{{mssg}}</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endif %}
+    <h1>MEALS IN DATABASE </h1>
+        {% for meal in DB %}
+            {% for cat in meal.keys() %}
+                {% if cat == "name" %}
+                    Name: {{meal[cat]}}
+                    <br>
+                {% elif cat == "availability" %}
+                    {% if meal[cat] == cycle_limit%}
+                        <p>This meal is available</p>
+                        <br>
+                    {%else %}
+                        <p>This meal is not available</p>
+                    {% endif %}
+                {% elif cat == "mealType" %}
+                    MealType: {{meal[cat]}}
+                {% else %}
+                    {{meal[cat]["name"]}}
+                    {% if meal[cat]["type"] == "quantity" %}
+                        <p>{{meal[cat]["text"]}} : {{meal[cat]["quantity"]}}</p>
+                    {% else %}
+                        <p>{{meal[cat]["text"]}}</p>
+                    {% endif %}
+                {% endif %}
+            {%endfor%}
+            <t1>----------------------------</t1>
+        {% endfor %}
+{% endblock body %}

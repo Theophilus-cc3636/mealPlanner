@@ -1,0 +1,85 @@
+{% extends "template.html" %}
+{% block body %}
+        <script>
+                changeMealPlan  = function(day, time, type, old_meal, new_meal){
+                        fetch("/changeMealPlan",{
+                                method: "POST",
+                                headers: {"Content-Type": "application/json"},
+                                body: JSON.stringify({day, time, type, old_meal, new_meal})})
+                        const meals = {{ mealPlan | tojson }};
+                        const div = document.getElementById(`meal_${day}_${time}_${type}_${old_meal}`);
+                        meals.forEach (m => {
+                                if (type === m["type"] && day === m["day"] && time === m["time"]){
+                                        div.innerHTML = `<p>${new_meal}</p>`
+                                }
+                        })
+                }
+                changeMeal = function(day, time, type, name){
+                        const changeMealOptionsDiv = document.getElementById(`mealOptions_${day}_${time}_${type}_${name}`);
+                        const changeButton = document.getElementById(`change_${day}_${time}_${type}_${name}`);
+                        changeMealOptionsDiv.style.display = "block";
+                        changeButton.style.display = "none";
+                }
+                rerollMeal = async function(day, time, type, old_meal){
+                        const res = await fetch("/rerollMeal",{
+                                method: "POST",
+                                headers: {"Content-Type": "application/json"},
+                                body: JSON.stringify({day, time, old_meal, type})})
+                        const data = await res.json()
+                        console.log(`meal_${day}_${time}_${type}_${old_meal}`)
+                        const div = document.getElementById(`meal_${day}_${time}_${type}_${old_meal}`);
+                        div.innerHTML = "";
+                        div.innerHTML = `<p>${type}: ${data.meal}</p>`;
+                }
+        </script>
+        <form method  = "post" action  = "/updatingDatabase">
+                {% for plan in mealPlan %}
+                         {% if loop.first or plan["day"] != loop.previtem["day"] or plan["time"] != loop.previtem["time"] %}
+                                <h1>{{ plan["day"] }} {{ plan["time"] }}</h1>
+                         {% endif %}
+                         {% if loop.first or plan["type"] != loop.previtem["type"] %}
+                                <h2>{{ plan["type"] }}</h2>
+                         {% endif %}
+                         {%for dish in plan["dishes"] %}
+                                <div id = "meal_{{plan['day']}}_{{plan['time']}}_{{plan['type']}}_{{dish['name']}}">
+                                        <p>{{dish["name"]}}</p>
+                                </div>
+                                <div id = "change_{{plan['day']}}_{{plan['time']}}_{{plan['type']}}_{{dish['name']}}">
+                                <button
+                                        name = "action"
+                                        type = "button"
+                                        onclick= "changeMeal(   '{{plan['day'] }}',
+                                                                '{{plan['time']}}',
+                                                                '{{plan['type']}}',
+                                                                '{{dish['name']}}')">
+                                        Change
+                                </button>
+                                </div>
+                                <div id  = "mealOptions_{{plan['day']}}_{{plan['time']}}_{{plan['type']}}_{{dish['name']}}" style = "display: none;" >
+                                        <select name = "manualSelection" onchange = "changeMealPlan(    '{{ plan['day']}}',
+                                                                                                        '{{plan['time']}}',
+                                                                                                        '{{plan['type']}}',
+                                                                                                        '{{dish['name']}}',
+                                                                                                        value)">
+                                                {% for m in DB %}
+                                                        {% if m["mealType"] == plan["type"] %}
+                                                                <option value = '{{m["name"]}}'> {{m["name"]}}</option>
+                                                        {% endif %}
+                                                {% endfor %}
+                                        </select>
+                                        <button
+                                                name = "reroll"
+                                                type = "button"
+                                                onclick= "rerollMeal(   '{{plan['day'] }}',
+                                                                        '{{plan['time']}}',
+                                                                        '{{plan['type']}}',
+                                                                        '{{dish['name']}}')">
+                                                        Randomly generate another meal
+                                        </button>
+                                </div>
+                        {% endfor %}
+                {%endfor %}
+                <div></div>
+                <button name = "action" value  = "confirm" type = "submit"> Confirm current plan and return to Main Menu</button>
+        </form>
+{% endblock body %}

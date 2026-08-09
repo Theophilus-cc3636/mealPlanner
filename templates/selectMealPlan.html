@@ -1,0 +1,16 @@
+{% extends "template.html" %}
+{% block body %}
+<form action = /selectMealPlan method = "post">
+   <div class="card-group">
+        {% for plan in plans %}
+            <div class="card" style="width: 18rem;">
+                <img src="..." class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title">{{plan}}</h5>
+                    <button value  = "{{plan}}" name  = "plan" type = "submit">Select</button>
+                </div>
+            </div>
+    {% endfor %}
+    </div>
+</form>
+{% endblock body %}
