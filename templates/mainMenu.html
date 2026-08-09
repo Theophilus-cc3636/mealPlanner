@@ -1,0 +1,32 @@
+{% extends "template.html" %}
+{% block body %}
+    <h1>MAIN MENU </h1>
+    <form method  = "post" action = "/menu">
+        {% for option in options %}
+            <input name = "option" type = "radio" value = "{{option}}">{{option}}
+            <p></p>
+        {% endfor %}
+        <button type= "submit">Submit</button>
+    </form>
+    <h1>MEALS IN DATABASE </h1>
+        {% for meal in DB %}
+            <h2>{{meal["name"]}}</h1>
+            <p>Type: {{meal["mealType"]}}</p>
+            {% if meal["isExpensive"] == 1 %}
+                <p>This meal is Expensive</p>
+            {% else %}
+                <p>This mean is not Expensive</p>
+            {% endif %}
+            {% if meal["isSimple"] == 1 %}
+                <p>This meal is Simple</p>
+            {% else %}
+                <p>This mean is not Simple</p>
+            {% endif %}
+            {% if meal["availability"] == 3%}
+                <p>This meal is available</p>
+            {%else %}
+                <p>This meal is not available</p>
+            {% endif %}
+            <t1>----------------------------</t1>
+        {% endfor %}
+{% endblock body %}

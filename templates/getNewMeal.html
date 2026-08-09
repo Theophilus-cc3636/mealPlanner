@@ -1,0 +1,27 @@
+{% extends "template.html" %}
+
+{% block body %}
+    <h1>ADD MEAL</h1>
+    <form action = "/addMeal" method = "post">
+        <p>Enter name of meal</P>
+        <input name = "name" autofocus autocomplete = "off" type = "text" placeholder = "Name">
+        <p>Enter type of meal</p>
+        <select name = "type">
+            {% for type in types %}
+                <option value = "{{type}}">{{type}}</option>
+            {% endfor %}
+        </select>
+        <p>Is the meal expensive</p>
+        <select name  = "isExpensive">
+            <option value = "1">Yes</option>
+            <option value = "0">No</option>
+        </select>
+        <p>Is the meal simple</p>
+        <select name  = "isSimple">
+            <option value = "1">Yes</option>
+            <option value = "0">No</option>
+        </select>
+        <p></p>
+        <button type = "submit">Confirm</button>
+    </form>
+{% endblock body %}
